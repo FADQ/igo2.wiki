@@ -11,23 +11,21 @@ Ouvrir Gitbash (C:\Program Files\Git\git-bash.exe)
 Se positionner dans le répertoire crée. 
 <pre style="color: silver; background: black;">cd /c/FADQ</pre>
 
-Toujours dans Git Bash, cloner le projet ''igo2-fadq'' disponible sur Github.<syntaxhighlight lang="bash">
-git clone https://github.com/FADQ/igo2.git
-</syntaxhighlight>
+Toujours dans Git Bash, cloner le projet ''igo2-fadq'' disponible sur Github.
+<pre style="color: silver; background: black;">git clone https://github.com/FADQ/igo2.git</pre>
 Le clonage de projet nous amène dans les versions master. Pour développer, il faut plutôt se placer dans la branche dev
-<syntaxhighlight lang="bash">
+<pre style="color: silver; background: black;">
 cd igo2
 git fetch
 git checkout dev
-
-</syntaxhighlight>
+</pre>
 La ligne suivante doit être faite via CMD et non Git Bash. 
 Dans le répertoire de ''igo2-fadq'', installer le projet avec NPM''.''<br>
 '''Par contre, lors de l'installation faite en janvier 2019, une dépendance au projet Gulp a été identifée. Pour que l'installation de notre projet fonctionne bien, le projet Gulp doit être préalablement installé.'''
-<syntaxhighlight lang="bash">
+<pre style="color: silver; background: black;">
 npm install gulp
 npm install
-</syntaxhighlight>
+</pre>
 
 '''L'installation va chercher les dépendances au projet, cela exige que le proxy soit débarré sur nos adresses IP, le temps de la tâche ou d'identifier les adresses à débarrer (par Éric)'''<br>
 
@@ -37,62 +35,65 @@ Création d'un répertoire local de développement. Exemple: C:\FADQ\<br>
 Ouvrir Gitbash (C:\Program Files\Git\git-bash.exe)
 
 Se positionner dans le répertoire crée. 
-<syntaxhighlight lang="bash">cd /c/FADQ</syntaxhighlight>
+<pre style="color: silver; background: black;">cd /c/FADQ</pre>
 
-Toujours dans Git Bash, cloner le projet ''igo2-lib'' disponible sur Github.<syntaxhighlight lang="bash">
+Toujours dans Git Bash, cloner le projet ''igo2-lib'' disponible sur Github.
+<pre style="color: silver; background: black;">
 git clone https://github.com/infra-geo-ouverte/igo2-lib.git
-</syntaxhighlight>
+</pre>
 Le clonage de projet nous amène dans les versions master. Pour développer, il faut plutôt se placer dans la branche fadq-varia
-<syntaxhighlight lang="bash">
+<pre style="color: silver; background: black;">
 cd igo2-lib
 git fetch
 git checkout fadq-varia
-
-</syntaxhighlight>
+</pre>
 Les lignes suivantes doivent être faites via CMD et non Git Bash. 
 Dans le répertoire de ''igo2-lib'', installer le projet avec NPM''.''<br>
 '''Par contre, lors de l'installation faite en janvier 2019, une dépendance au projet Gulp a été identifée. Pour que l'installation de notre projet fonctionne bien, le projet Gulp doit être préalablement installé.'''
-<syntaxhighlight lang="bash">
+<pre style="color: silver; background: black;">
 npm install gulp
 npm install
-</syntaxhighlight>
+</pre>
 
 '''La commande précédente va chercher les dépendances aux projet, cela exige que le proxy soit débarré sur nos adresses IP, le temps de la tâche ou d'identifier les adresses à débarrer (par Éric)'''<br>
 
 La ligne suivante permet de builder les sources du projet igo2-lib de FADQ pour pouvoir utiliser les fonctionnalités développés par Charles-Éric.
-<syntaxhighlight lang="bash">
+<pre style="color: silver; background: black;">
 npm run build.libs
-</syntaxhighlight>
+</pre>
 
 Les sources ainsi builder doivent être déposées dans le répertoire applicatif
-<syntaxhighlight lang="bash">
+<pre style="color: silver; background: black;">
 C:\FADQ\igo2-lib\dist
 vers
 C:\FADQ\igo2\node_modules\@igo2
-</syntaxhighlight>
+</pre>
 
 La dernière opération peut être réalisée en ligne de commandes.
-<syntaxhighlight lang="bash">
+<pre style="color: silver; background: black;">
 RMDIR "C:\FADQ\igo2\node_modules\@igo2" /s /q
 xcopy /s "C:\FADQ\igo2-lib\dist\*.*" "C:\FADQ\igo2\node_modules\@igo2\*.*"
-</syntaxhighlight>
+</pre>
 
 == Développement ==
 
 === Préparation ===
 '''* Cette partie n'a pas dû être faite pour installer les postes développeurs (Daniel et Frédérik) en janvier 2019.'''
-Afin de pouvoir utiliser l'API de la FADQ, il faut ajouter les lignes suivantes au fichier /mnt/svn_dev_100g/{code_utilisateur}/''.htaccess'' dans son espace personnel SVN.<syntaxhighlight>
+Afin de pouvoir utiliser l'API de la FADQ, il faut ajouter les lignes suivantes au fichier /mnt/svn_dev_100g/{code_utilisateur}/''.htaccess'' dans son espace personnel SVN.
+<pre style="color: silver; background: black;">
 <IfModule mod_headers.c>
 Header set Access-Control-Allow-Origin "http://127.0.0.1:4200"
 Header set Access-Control-Allow-Credentials "true"
 </IfModule>
 
-</syntaxhighlight>L'authentification Kerberos doit aussi être désactivée.
+</pre>
+L'authentification Kerberos doit aussi être désactivée.
 
 === Lancer l'application ===
-À partir du répertoire ''igo2-fadq'', surveiller les fichiers et lancer une instance pour le développement, dans CMD.<syntaxhighlight lang="bash">
+À partir du répertoire ''igo2-fadq'', surveiller les fichiers et lancer une instance pour le développement, dans CMD.
+<pre style="color: silver; background: black;">
 npm start
-</syntaxhighlight>Accéder à l'adresse suivante dans votre navigateur web: <nowiki>http://127.0.0.1:4200/</nowiki>[http://127.0.0.1:4200/]. Toute modification à un fichier source entraînera un rafraîchissement de la page et les changements seront immédiatement visibles.
+</pre>Accéder à l'adresse suivante dans votre navigateur web: <nowiki>http://127.0.0.1:4200/</nowiki>[http://127.0.0.1:4200/]. Toute modification à un fichier source entraînera un rafraîchissement de la page et les changements seront immédiatement visibles.
 
 Pour plus d'informations, consulter: https://github.com/cbourget/igo2-fadq
 
@@ -107,8 +108,10 @@ Des essais préliminaires peuvent être réalisées à l'occasion dans l'environ
 
 == Compilation et mise en production ==
 
-Pour faire un ''build'' prêt pour la production, exécuter la commande suivante:<syntaxhighlight lang="bash">
+Pour faire un ''build'' prêt pour la production, exécuter la commande suivante:
+<pre style="color: silver; background: black;">
 npm run build.prod -- --base-href=/igo2/
-</syntaxhighlight>Tester ensuite que le ''build'' est fonctionnel en exécutant la commande suivante et en accédant encore une fois à <nowiki>http://localhost:4200</nowiki><syntaxhighlight lang="bash">
+</pre>Tester ensuite que le ''build'' est fonctionnel en exécutant la commande suivante et en accédant encore une fois à <nowiki>http://localhost:4200</nowiki>
+<pre style="color: silver; background: black;">
 npm run serve.prod
-</syntaxhighlight>Le contenu de dossier ''dist'' peut ensuite être envoyé dans SVN puis la mise en production peut être faire suivant la procédure normale.<br>
+</pre>Le contenu de dossier ''dist'' peut ensuite être envoyé dans SVN puis la mise en production peut être faire suivant la procédure normale.<br>
