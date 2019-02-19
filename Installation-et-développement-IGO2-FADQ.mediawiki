@@ -9,7 +9,7 @@ Création d'un répertoire local de développement. (Exemple: C:\FADQ\)
 Ouvrir Gitbash (C:\Program Files\Git\git-bash.exe)
 
 Se positionner dans le répertoire crée. 
-<syntaxhighlight lang="bash">cd /c/FADQ</syntaxhighlight>
+<pre style="color: silver; background: black;">cd /c/FADQ</pre>
 
 Toujours dans Git Bash, cloner le projet ''igo2-fadq'' disponible sur Github.<syntaxhighlight lang="bash">
 git clone https://github.com/FADQ/igo2.git
